@@ -198,13 +198,13 @@ service:
 ##
 
 ingress:
-  enabled: false
-  ingressClassName: ~
+  enabled: true
+  ingressClassName: openshift-default
   labels:
     {}
     # node-role.kubernetes.io/ingress: platform
   annotations:
-    {}
+      route.openshift.io/termination: "edge"
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
     # kubernetes.io/ingress.allow-http: "false"
@@ -214,8 +214,9 @@ ingress:
     # nginx.ingress.kubernetes.io/whitelist-source-range: 0.0.0.0/0
   path: /
   hosts:
-    - minio-example.local
-  tls: []
+    # - e.g minio-api.app.com.org
+  tls: 
+    - {}
   #  - secretName: chart-example-tls
   #    hosts:
   #      - chart-example.local
@@ -241,8 +242,8 @@ consoleService:
   externalTrafficPolicy: Cluster
 
 consoleIngress:
-  enabled: false
-  ingressClassName: ~
+  enabled: true
+  ingressClassName: openshift-default
   labels:
     {}
     # node-role.kubernetes.io/ingress: platform
@@ -257,8 +258,9 @@ consoleIngress:
     # nginx.ingress.kubernetes.io/whitelist-source-range: 0.0.0.0/0
   path: /
   hosts:
-    - console.minio-example.local
-  tls: []
+    # - e.g minio-console.app.com.org
+  tls: 
+    - {}
   #  - secretName: chart-example-tls
   #    hosts:
   #      - chart-example.local
@@ -274,7 +276,7 @@ topologySpreadConstraints: []
 ## Add stateful containers to have security context, if enabled MinIO will run as this
 ## user and group NOTE: securityContext is only enabled if persistence.enabled=true
 securityContext:
-  enabled: true
+  enabled: false
   runAsUser: 1000
   runAsGroup: 1000
   fsGroup: 1000
